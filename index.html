@@ -38,9 +38,11 @@ nav button.on{color:#fff;background:var(--orange)}
 .btn{display:inline-block;background:var(--orange);color:#fff;padding:12px 16px;border-radius:999px;text-decoration:none;font-weight:800;margin:5px 5px 5px 0}
 .btn.green{background:var(--deep)}
 .empty{text-align:center;color:var(--mut);padding:40px}
+#backBar{position:sticky;top:0;z-index:6;display:none;margin:0 0 12px}.back{font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 </style></head><body>
 <header><div class="hero"><img src="icon.png" alt="週末趴趴Go logo"><div><h1>週末趴趴Go</h1><p>全台市集、音樂節、展覽、親子活動，一起出去玩</p><small id="stats"></small></div></div></header>
 <div class="wrap">
+<div id="backBar"><button class="back" id="backBtn">← 返回重新選擇</button></div>
 <div class="panel"><div class="row"><div><label class="lab">① 先選縣市</label><select id="county"></select></div>
 <div><label class="lab">搜尋活動</label><input type="search" id="q" placeholder="活動、場地、藝人…"></div></div></div>
 <div class="panel"><label class="lab">② 選分類</label><div class="chips" id="cats"></div></div>
@@ -80,7 +82,7 @@ function inWhen(e){const now=Date.now(),day=864e5;const starts=(e.sessions||[]).
  return hit(Math.min(now,sat.getTime()),sat.getTime()+2*day);}
 function filtered(){return E.filter(e=>(county==='全部縣市'||e.county===county)&&(cat==='全部'||e.category===cat)&&inWhen(e)&&(!free||e.isFree)&&(!outdoor||e.outdoor==='yes')&&(!favOnly||favs[e.eventKey])&&(!q||(e.title+e.venue+e.county+e.category+(e.lineup||'')).toLowerCase().includes(q))).sort((a,b)=>a.nextStartMs-b.nextStartMs)}
 function price(e){return e.isFree?'免費':(e.priceText||'需購票・票價見售票頁')}
-function render(){buildCats();buildDates();
+function render(){buildCats();buildDates();updateBack();
  $('freeBtn').classList.toggle('on',free);$('outBtn').classList.toggle('on',outdoor);
  $('tabAll').classList.toggle('on',!favOnly);$('tabFav').classList.toggle('on',favOnly);
  const list=filtered();$('count').textContent=(favOnly?'想去清單・':'')+county+'・'+cat+'・共 '+list.length+' 場';
@@ -88,22 +90,33 @@ function render(){buildCats();buildDates();
  $('list').innerHTML=list.map(e=>'<article class="card" data-k="'+esc(e.eventKey)+'"><button class="heart '+(favs[e.eventKey]?'on':'')+'" data-fav="'+esc(e.eventKey)+'" aria-label="想去">'+(favs[e.eventKey]?'🧡':'🤍')+'</button><span class="tag date">'+fmt(e.nextStartMs)+'</span><span class="tag">'+esc(e.category)+'</span>'+(e.isFree?'<span class="tag free">免費</span>':'')+'<h3>'+esc(e.title)+'</h3><div class="meta">📍 '+esc(e.county)+'・'+esc(e.venue)+'<br><span class="price">🎫 '+esc(price(e))+'</span>'+(e.sessionCount>1?'・共 '+e.sessionCount+' 場次':'')+'</div></article>').join('');
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(c.dataset.k));
  document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleFav(b.dataset.fav)});}
+
+function updateBack(){const show=cat!=='全部'||county!=='全部縣市'||when!=='全部'||free||outdoor||favOnly||q;$('backBar').style.display=show?'block':'none';$('backBtn').textContent='← 返回重新選擇'+(cat!=='全部'?'（'+cat+'）':county!=='全部縣市'?'（'+county+'）':'');}
+function goBack(){
+ if($('detail').classList.contains('open')){closeDetail();return;}
+ if(cat!=='全部'){cat='全部';}
+ else if(county!=='全部縣市'){county='全部縣市';$('county').selectedIndex=0;}
+ else if(favOnly){favOnly=false;}
+ else{when='全部';free=false;outdoor=false;q='';$('q').value='';}
+ render();window.scrollTo({top:0,behavior:'instant'});
+}
+$('backBtn').onclick=goBack;
 function toggleFav(k){favs[k]=!favs[k];if(!favs[k])delete favs[k];localStorage.setItem('papa-favs',JSON.stringify(favs));render()}
 function openDetail(k){const e=E.find(x=>x.eventKey===k);if(!e)return;
  const place=encodeURIComponent((e.venue||'')+' '+(e.address||'')+' '+(e.county||''));
  const sess=(e.sessions||[]).slice(0,12).map(s=>'<div>🗓 '+fmtFull(s.startsMs)+(s.venue&&s.venue!==e.venue?'・'+esc(s.venue):'')+(s.priceText?'・'+esc(s.priceText):'')+'</div>').join('');
- $('detail').innerHTML='<div class="dhead"><button class="back" onclick="closeDetail()">← 返回重新選擇</button><h2 style="margin:14px 0 4px">'+esc(e.title)+'</h2><div>'+esc(e.category)+'・'+esc(e.county)+'</div></div><div class="wrap">'
+ $('detail').innerHTML='<div class="dhead"><button class="back" onclick="goBack()">← 返回重新選擇</button><h2 style="margin:14px 0 4px">'+esc(e.title)+'</h2><div>'+esc(e.category)+'・'+esc(e.county)+'</div></div><div class="wrap">'
  +'<div class="sec"><h4>活動簡介</h4><div>'+esc(e.description||'主辦單位未提供簡介，詳情請看官方頁面。')+'</div>'+(e.lineup?'<p>演出／陣容：'+esc(e.lineup)+'</p>':'')+'</div>'
  +'<div class="sec"><h4>時間・地點</h4>'+(sess||('<div>🗓 '+fmtFull(e.nextStartMs)+'</div>'))+'<p>📍 '+esc(e.venue)+'<br>'+esc(e.address||'')+'</p></div>'
  +'<div class="sec"><h4>票價</h4><div class="price">🎫 '+esc(price(e))+'</div></div>'
  +'<div class="sec"><h4>停車資訊</h4><p>場地周邊停車請以現場公告為準，可先查附近停車場。</p><a class="btn green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+place+'">🧭 場地導航</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((e.venue||'')+' 停車場')+'">🅿️ 附近停車場</a></div>'
- +'<div class="sec"><button class="back" onclick="toggleFav(\''+esc(e.eventKey)+'\');openDetail(\''+esc(e.eventKey)+'\')">'+(favs[e.eventKey]?'🧡 已加入想去':'🤍 加入想去')+'</button> '
+ +'<div class="sec"><button class="btn" onclick="toggleFav(\''+esc(e.eventKey)+'\');openDetail(\''+esc(e.eventKey)+'\')">'+(favs[e.eventKey]?'🧡 已加入想去':'🤍 加入想去')+'</button> '
  +(e.ticketUrl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(e.ticketUrl)+'">購票／報名</a>':'')
  +(e.sourceUrl?'<a class="btn green" target="_blank" rel="noopener" href="'+esc(e.sourceUrl)+'">官方頁面</a>':'')
  +'<p class="meta">來源：'+esc(e.sourceName||'')+'</p></div></div>';
  $('detail').classList.add('open');$('detail').scrollTop=0;history.pushState({d:1},'');}
 function closeDetail(){$('detail').classList.remove('open')}
-window.onpopstate=closeDetail;
+window.onpopstate=()=>{if($('detail').classList.contains('open'))closeDetail();};
 $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
 $('freeBtn').onclick=()=>{free=!free;render()};$('outBtn').onclick=()=>{outdoor=!outdoor;render()};
 $('tabAll').onclick=()=>{favOnly=false;render()};$('tabFav').onclick=()=>{favOnly=true;render()};
