@@ -1,43 +1,43 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>週末趴趴Go</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="週末趴趴Go"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#064e3b">
+<meta name="apple-mobile-web-app-title" content="週末趴趴Go"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1d3557">
 <style>
-:root{--deep:#064e3b;--green:#0b6b4f;--cream:#fff8e7;--card:#fffdf6;--orange:#f97316;--gold:#f5b301;--ink:#17352b;--mut:#5b7268}
+:root{--deep:#1d3557;--green:#2a9d8f;--cream:#fff3d6;--card:#fffaf0;--orange:#c1272d;--gold:#e9c46a;--ink:#22304a;--mut:#6b6a5e}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:var(--cream);color:var(--ink);padding-bottom:76px}
-header{background:linear-gradient(135deg,var(--deep),var(--green) 65%,#0f766e);color:var(--cream);padding:22px 18px 18px;border-bottom:6px solid var(--gold)}
+header{background:linear-gradient(135deg,var(--deep),#264653 60%,var(--green));color:var(--cream);padding:22px 18px 18px;border-bottom:6px solid var(--gold)}
 .hero{display:flex;gap:14px;align-items:center;max-width:1100px;margin:auto}
 .hero img{width:76px;height:76px;border-radius:20px;object-fit:cover;border:3px solid var(--gold);background:#fff}
-h1{margin:0;font-size:34px;letter-spacing:.02em}.hero p{margin:4px 0;color:#fef3c7}.hero small{color:#fde68a}
+h1{margin:0;font-size:34px;letter-spacing:.02em}.hero p{margin:4px 0;color:#fff3d6}.hero small{color:#e9c46a}
 .wrap{max-width:1100px;margin:auto;padding:14px}
-.panel{background:var(--card);border:1px solid #f0dfae;border-radius:20px;padding:14px;box-shadow:0 2px 10px rgba(6,78,59,.10);margin-bottom:14px}
+.panel{background:var(--card);border:1px solid #e9c46a;border-radius:20px;padding:14px;box-shadow:0 2px 10px rgba(29,53,87,.14);margin-bottom:14px}
 label.lab{font-weight:800;color:var(--deep);display:block;margin:0 0 8px}
-select,input[type=search]{width:100%;padding:12px;border:1.5px solid #d6c48f;border-radius:14px;background:#fff;font-size:16px;color:var(--ink)}
+select,input[type=search]{width:100%;padding:12px;border:1.5px solid #d9a441;border-radius:14px;background:#fff;font-size:16px;color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid #d6c48f;background:#fff;color:var(--deep);padding:8px 13px;border-radius:999px;font-weight:700;cursor:pointer}
+.chip{border:1.5px solid #d9a441;background:#fff;color:var(--deep);padding:8px 13px;border-radius:999px;font-weight:700;cursor:pointer}
 .chip.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
 .chip.orange.on{background:var(--orange);border-color:var(--orange);color:#fff}
 .row{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:700px){.row{grid-template-columns:1fr 1fr}}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{background:var(--card);border:1px solid #f0dfae;border-top:5px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(6,78,59,.10);cursor:pointer}
+.card{background:var(--card);border:1px solid #e9c46a;border-top:5px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(29,53,87,.14);cursor:pointer}
 .card:active{transform:scale(.99)}.card h3{margin:8px 0;color:var(--deep);font-size:19px;line-height:1.35}
 .meta{color:var(--mut);font-size:14px;line-height:1.6}
-.tag{display:inline-block;background:#ffedd5;color:#9a3412;border:1px solid #fed7aa;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700;margin-right:5px}
-.free{background:#dcfce7;color:var(--deep);border-color:#86efac}.date{background:var(--deep);color:var(--cream);border-color:var(--deep)}
-.price{color:#c2410c;font-weight:800}
-.heart{float:right;border:0;background:#ffedd5;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.tag{display:inline-block;background:#fde8e0;color:#9d0208;border:1px solid #f4a261;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700;margin-right:5px}
+.free{background:#d8f3dc;color:#1d3557;border-color:#2a9d8f}.date{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.price{color:#c1272d;font-weight:800}
+.heart{float:right;border:0;background:#fde8e0;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
 .heart.on{background:var(--orange);color:#fff}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--deep);display:flex;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:#d1fae5;padding:13px 4px;font-size:15px;font-weight:800;cursor:pointer}
+nav button{flex:1;background:none;border:0;color:#e9c46a;padding:13px 4px;font-size:15px;font-weight:800;cursor:pointer}
 nav button.on{color:#fff;background:var(--orange)}
 #detail{position:fixed;inset:0;background:var(--cream);z-index:10;overflow:auto;display:none}
 #detail.open{display:block}
-.dhead{background:linear-gradient(135deg,var(--deep),var(--green));color:var(--cream);padding:16px;border-bottom:6px solid var(--gold)}
+.dhead{background:linear-gradient(135deg,var(--deep),#264653 60%,var(--green));color:var(--cream);padding:16px;border-bottom:6px solid var(--gold)}
 .back{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
-.sec{background:var(--card);border:1px solid #f0dfae;border-radius:18px;padding:16px;margin:14px 0}
+.sec{background:var(--card);border:1px solid #e9c46a;border-radius:18px;padding:16px;margin:14px 0}
 .sec h4{margin:0 0 8px;color:var(--deep)}
 .btn{display:inline-block;background:var(--orange);color:#fff;padding:12px 16px;border-radius:999px;text-decoration:none;font-weight:800;margin:5px 5px 5px 0}
 .btn.green{background:var(--deep)}
-.empty{text-align:center;color:var(--mut);padding:40px}
+.navbtn{display:inline-block;margin-top:10px;background:#c1272d;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:800}.addr{color:#264653}.empty{text-align:center;color:var(--mut);padding:40px}
 #backBar{position:sticky;top:0;z-index:6;display:none;margin:0 0 12px}.back{font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 </style></head><body>
 <header><div class="hero"><img src="icon.png" alt="週末趴趴Go logo"><div><h1>週末趴趴Go</h1><p>全台市集、音樂節、展覽、親子活動，一起出去玩</p><small id="stats"></small></div></div></header>
@@ -67,9 +67,9 @@ $('county').innerHTML=counties.map(c=>'<option>'+esc(c)+(c==='全部縣市'?'':'
 $('county').onchange=e=>{county=e.target.value.replace(/（\d+）$/,'');render()};
 function buildCats(){
  const base=E.filter(e=>county==='全部縣市'||e.county===county);
- const cats=['全部',...[...new Set(base.map(e=>e.category))].sort((a,b)=>base.filter(e=>e.category===b).length-base.filter(e=>e.category===a).length)];
+ let cats=['全部',...[...new Set(base.map(e=>e.category))].sort((a,b)=>base.filter(e=>e.category===b).length-base.filter(e=>e.category===a).length)]; if(base.some(isCultural))cats.splice(1,0,'文化中心');
  if(!cats.includes(cat))cat='全部';
- $('cats').innerHTML=cats.map(c=>'<button class="chip '+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+(c==='全部'?'':' '+base.filter(e=>e.category===c).length)+'</button>').join('');
+ $('cats').innerHTML=cats.map(c=>'<button class="chip '+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+(c==='全部'?'':' '+(c==='文化中心'?base.filter(isCultural).length:base.filter(e=>e.category===c).length))+'</button>').join('');
  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
 }
 const dateOpts=['全部','這週末','7天內','30天內'];
@@ -80,16 +80,19 @@ function inWhen(e){const now=Date.now(),day=864e5;const starts=(e.sessions||[]).
  if(when==='全部')return true; if(when==='7天內')return hit(now-day,now+7*day); if(when==='30天內')return hit(now-day,now+30*day);
  const d=new Date();const sat=new Date(d);sat.setDate(d.getDate()+((6-d.getDay()+7)%7));sat.setHours(0,0,0,0);
  return hit(Math.min(now,sat.getTime()),sat.getTime()+2*day);}
-function filtered(){return E.filter(e=>(county==='全部縣市'||e.county===county)&&(cat==='全部'||e.category===cat)&&inWhen(e)&&(!free||e.isFree)&&(!outdoor||e.outdoor==='yes')&&(!favOnly||favs[e.eventKey])&&(!q||(e.title+e.venue+e.county+e.category+(e.lineup||'')).toLowerCase().includes(q))).sort((a,b)=>a.nextStartMs-b.nextStartMs)}
+function filtered(){return E.filter(e=>(county==='全部縣市'||e.county===county)&&(cat==='全部'||e.category===cat||(cat==='文化中心'&&isCultural(e)))&&inWhen(e)&&(!free||e.isFree)&&(!outdoor||e.outdoor==='yes')&&(!favOnly||favs[e.eventKey])&&(!q||(e.title+e.venue+e.county+e.category+(e.address||'')+(e.lineup||'')).toLowerCase().includes(q))).sort((a,b)=>a.nextStartMs-b.nextStartMs)}
 function price(e){return e.isFree?'免費':(e.priceText||'需購票・票價見售票頁')}
+function addr(e){return e.address||(e.sessions&&e.sessions.find(x=>x.address)||{}).address||''}
+function isCultural(e){return /文化中心/.test((e.venue||'')+' '+(e.sourceName||''))}
+function navUrl(e){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(((e.venue||'')+' '+(addr(e)||'')+' '+(e.county||'')).trim())}
 function render(){buildCats();buildDates();updateBack();
  $('freeBtn').classList.toggle('on',free);$('outBtn').classList.toggle('on',outdoor);
  $('tabAll').classList.toggle('on',!favOnly);$('tabFav').classList.toggle('on',favOnly);
  const list=filtered();$('count').textContent=(favOnly?'想去清單・':'')+county+'・'+cat+'・共 '+list.length+' 場';
  $('empty').style.display=list.length?'none':'block';
- $('list').innerHTML=list.map(e=>'<article class="card" data-k="'+esc(e.eventKey)+'"><button class="heart '+(favs[e.eventKey]?'on':'')+'" data-fav="'+esc(e.eventKey)+'" aria-label="想去">'+(favs[e.eventKey]?'🧡':'🤍')+'</button><span class="tag date">'+fmt(e.nextStartMs)+'</span><span class="tag">'+esc(e.category)+'</span>'+(e.isFree?'<span class="tag free">免費</span>':'')+'<h3>'+esc(e.title)+'</h3><div class="meta">📍 '+esc(e.county)+'・'+esc(e.venue)+'<br><span class="price">🎫 '+esc(price(e))+'</span>'+(e.sessionCount>1?'・共 '+e.sessionCount+' 場次':'')+'</div></article>').join('');
+ $('list').innerHTML=list.map(e=>'<article class="card" data-k="'+esc(e.eventKey)+'"><button class="heart '+(favs[e.eventKey]?'on':'')+'" data-fav="'+esc(e.eventKey)+'" aria-label="想去">'+(favs[e.eventKey]?'🧡':'🤍')+'</button><span class="tag date">'+fmt(e.nextStartMs)+'</span><span class="tag">'+esc(e.category)+'</span>'+(e.isFree?'<span class="tag free">免費</span>':'')+(isCultural(e)?'<span class="tag">文化中心</span>':'')+'<h3>'+esc(e.title)+'</h3><div class="meta">📍 '+esc(e.county)+'・'+esc(e.venue)+'<br><span class="addr">🏠 '+esc(addr(e)||'地址未公布')+'</span><br><span class="price">🎫 '+esc(price(e))+'</span>'+(e.sessionCount>1?'・共 '+e.sessionCount+' 場次':'')+'</div><a class="navbtn" target="_blank" rel="noopener" href="'+navUrl(e)+'">🧭 一鍵導航</a></article>').join('');
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(c.dataset.k));
- document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleFav(b.dataset.fav)});}
+ document.querySelectorAll('.navbtn').forEach(b=>b.onclick=ev=>ev.stopPropagation());document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleFav(b.dataset.fav)});}
 
 function updateBack(){const show=cat!=='全部'||county!=='全部縣市'||when!=='全部'||free||outdoor||favOnly||q;$('backBar').style.display=show?'block':'none';$('backBtn').textContent='← 返回重新選擇'+(cat!=='全部'?'（'+cat+'）':county!=='全部縣市'?'（'+county+'）':'');}
 function goBack(){
@@ -107,9 +110,9 @@ function openDetail(k){const e=E.find(x=>x.eventKey===k);if(!e)return;
  const sess=(e.sessions||[]).slice(0,12).map(s=>'<div>🗓 '+fmtFull(s.startsMs)+(s.venue&&s.venue!==e.venue?'・'+esc(s.venue):'')+(s.priceText?'・'+esc(s.priceText):'')+'</div>').join('');
  $('detail').innerHTML='<div class="dhead"><button class="back" onclick="goBack()">← 返回重新選擇</button><h2 style="margin:14px 0 4px">'+esc(e.title)+'</h2><div>'+esc(e.category)+'・'+esc(e.county)+'</div></div><div class="wrap">'
  +'<div class="sec"><h4>活動簡介</h4><div>'+esc(e.description||'主辦單位未提供簡介，詳情請看官方頁面。')+'</div>'+(e.lineup?'<p>演出／陣容：'+esc(e.lineup)+'</p>':'')+'</div>'
- +'<div class="sec"><h4>時間・地點</h4>'+(sess||('<div>🗓 '+fmtFull(e.nextStartMs)+'</div>'))+'<p>📍 '+esc(e.venue)+'<br>'+esc(e.address||'')+'</p></div>'
+ +'<div class="sec"><h4>時間・地點</h4>'+(sess||('<div>🗓 '+fmtFull(e.nextStartMs)+'</div>'))+'<p>📍 '+esc(e.venue)+'<br>🏠 '+esc(addr(e)||'地址未公布')+'</p><a class="btn" target="_blank" rel="noopener" href="'+navUrl(e)+'">🧭 一鍵導航到目的地</a></div>'
  +'<div class="sec"><h4>票價</h4><div class="price">🎫 '+esc(price(e))+'</div></div>'
- +'<div class="sec"><h4>停車資訊</h4><p>場地周邊停車請以現場公告為準，可先查附近停車場。</p><a class="btn green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+place+'">🧭 場地導航</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((e.venue||'')+' 停車場')+'">🅿️ 附近停車場</a></div>'
+ +'<div class="sec"><h4>停車資訊</h4><p>場地周邊停車請以現場公告為準，可先查附近停車場。</p><a class="btn green" target="_blank" rel="noopener" href="'+navUrl(e)+'">🧭 一鍵導航到目的地</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((e.venue||'')+' 停車場')+'">🅿️ 附近停車場</a></div>'
  +'<div class="sec"><button class="btn" onclick="toggleFav(\''+esc(e.eventKey)+'\');openDetail(\''+esc(e.eventKey)+'\')">'+(favs[e.eventKey]?'🧡 已加入想去':'🤍 加入想去')+'</button> '
  +(e.ticketUrl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(e.ticketUrl)+'">購票／報名</a>':'')
  +(e.sourceUrl?'<a class="btn green" target="_blank" rel="noopener" href="'+esc(e.sourceUrl)+'">官方頁面</a>':'')

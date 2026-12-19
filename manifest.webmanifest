@@ -3,8 +3,8 @@
   "short_name": "週末趴趴Go",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#fff8e7",
-  "theme_color": "#064e3b",
+  "background_color": "#fff3d6",
+  "theme_color": "#1d3557",
   "icons": [
     {
       "src": "icon.png",
