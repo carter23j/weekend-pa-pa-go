@@ -67,9 +67,9 @@ $('county').innerHTML=counties.map(c=>'<option>'+esc(c)+(c==='全部縣市'?'':'
 $('county').onchange=e=>{county=e.target.value.replace(/（\d+）$/,'');render()};
 function buildCats(){
  const base=E.filter(e=>county==='全部縣市'||e.county===county);
- let cats=['全部',...[...new Set(base.map(e=>e.category))].sort((a,b)=>base.filter(e=>e.category===b).length-base.filter(e=>e.category===a).length)]; if(base.some(isCultural))cats.splice(1,0,'文化中心');
+ let cats=['全部',...[...new Set(base.map(e=>e.category))].sort((a,b)=>base.filter(e=>e.category===b).length-base.filter(e=>e.category===a).length)]; if(base.some(isCultural))cats.splice(1,0,'文化中心・文化局');
  if(!cats.includes(cat))cat='全部';
- $('cats').innerHTML=cats.map(c=>'<button class="chip '+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+(c==='全部'?'':' '+(c==='文化中心'?base.filter(isCultural).length:base.filter(e=>e.category===c).length))+'</button>').join('');
+ $('cats').innerHTML=cats.map(c=>'<button class="chip '+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+(c==='全部'?'':' '+(c==='文化中心・文化局'?base.filter(isCultural).length:base.filter(e=>e.category===c).length))+'</button>').join('');
  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
 }
 const dateOpts=['全部','這週末','7天內','30天內'];
@@ -80,17 +80,18 @@ function inWhen(e){const now=Date.now(),day=864e5;const starts=(e.sessions||[]).
  if(when==='全部')return true; if(when==='7天內')return hit(now-day,now+7*day); if(when==='30天內')return hit(now-day,now+30*day);
  const d=new Date();const sat=new Date(d);sat.setDate(d.getDate()+((6-d.getDay()+7)%7));sat.setHours(0,0,0,0);
  return hit(Math.min(now,sat.getTime()),sat.getTime()+2*day);}
-function filtered(){return E.filter(e=>(county==='全部縣市'||e.county===county)&&(cat==='全部'||e.category===cat||(cat==='文化中心'&&isCultural(e)))&&inWhen(e)&&(!free||e.isFree)&&(!outdoor||e.outdoor==='yes')&&(!favOnly||favs[e.eventKey])&&(!q||(e.title+e.venue+e.county+e.category+(e.address||'')+(e.lineup||'')).toLowerCase().includes(q))).sort((a,b)=>a.nextStartMs-b.nextStartMs)}
+function filtered(){return E.filter(e=>(county==='全部縣市'||e.county===county)&&(cat==='全部'||e.category===cat||(cat==='文化中心・文化局'&&isCultural(e)))&&inWhen(e)&&(!free||e.isFree)&&(!outdoor||e.outdoor==='yes')&&(!favOnly||favs[e.eventKey])&&(!q||(e.title+e.venue+e.county+e.category+(e.address||'')+(e.lineup||'')+organizer(e)+(isCultural(e)?'文化中心・文化局 文化局':'') ).toLowerCase().includes(q))).sort((a,b)=>a.nextStartMs-b.nextStartMs)}
 function price(e){return e.isFree?'免費':(e.priceText||'需購票・票價見售票頁')}
 function addr(e){return e.address||(e.sessions&&e.sessions.find(x=>x.address)||{}).address||''}
-function isCultural(e){return /文化中心/.test((e.venue||'')+' '+(e.sourceName||''))}
+function organizer(e){const m=(e.description||'').match(/主辦單位[：:]\s*([^\r\n•‧]+)/);if(m)return m[1].trim();const sn=e.sourceName||'';return /^(OPENTIX|網路整理|年代|全國藝文活動資訊系統)/.test(sn)?'':sn}
+function isCultural(e){const v=(e.venue||'').replace(/衛武營國家藝術文化中心/g,'');return /文化中心|文化局|文化觀光局|文化處|藝文中心/.test(v+' '+(e.sourceName||'')+' '+organizer(e))}
 function navUrl(e){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(((e.venue||'')+' '+(addr(e)||'')+' '+(e.county||'')).trim())}
 function render(){buildCats();buildDates();updateBack();
  $('freeBtn').classList.toggle('on',free);$('outBtn').classList.toggle('on',outdoor);
  $('tabAll').classList.toggle('on',!favOnly);$('tabFav').classList.toggle('on',favOnly);
  const list=filtered();$('count').textContent=(favOnly?'想去清單・':'')+county+'・'+cat+'・共 '+list.length+' 場';
  $('empty').style.display=list.length?'none':'block';
- $('list').innerHTML=list.map(e=>'<article class="card" data-k="'+esc(e.eventKey)+'"><button class="heart '+(favs[e.eventKey]?'on':'')+'" data-fav="'+esc(e.eventKey)+'" aria-label="想去">'+(favs[e.eventKey]?'🧡':'🤍')+'</button><span class="tag date">'+fmt(e.nextStartMs)+'</span><span class="tag">'+esc(e.category)+'</span>'+(e.isFree?'<span class="tag free">免費</span>':'')+(isCultural(e)?'<span class="tag">文化中心</span>':'')+'<h3>'+esc(e.title)+'</h3><div class="meta">📍 '+esc(e.county)+'・'+esc(e.venue)+'<br><span class="addr">🏠 '+esc(addr(e)||'地址未公布')+'</span><br><span class="price">🎫 '+esc(price(e))+'</span>'+(e.sessionCount>1?'・共 '+e.sessionCount+' 場次':'')+'</div><a class="navbtn" target="_blank" rel="noopener" href="'+navUrl(e)+'">🧭 一鍵導航</a></article>').join('');
+ $('list').innerHTML=list.map(e=>'<article class="card" data-k="'+esc(e.eventKey)+'"><button class="heart '+(favs[e.eventKey]?'on':'')+'" data-fav="'+esc(e.eventKey)+'" aria-label="想去">'+(favs[e.eventKey]?'🧡':'🤍')+'</button><span class="tag date">'+fmt(e.nextStartMs)+'</span><span class="tag">'+esc(e.category)+'</span>'+(e.isFree?'<span class="tag free">免費</span>':'')+(isCultural(e)?'<span class="tag">文化中心・文化局</span>':'')+'<h3>'+esc(e.title)+'</h3><div class="meta">📍 '+esc(e.county)+'・'+esc(e.venue)+'<br><span class="addr">🏠 '+esc(addr(e)||'地址未公布')+'</span><br><span class="price">🎫 '+esc(price(e))+'</span>'+(e.sessionCount>1?'・共 '+e.sessionCount+' 場次':'')+'</div><a class="navbtn" target="_blank" rel="noopener" href="'+navUrl(e)+'">🧭 一鍵導航</a></article>').join('');
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(c.dataset.k));
  document.querySelectorAll('.navbtn').forEach(b=>b.onclick=ev=>ev.stopPropagation());document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleFav(b.dataset.fav)});}
 
@@ -116,7 +117,7 @@ function openDetail(k){const e=E.find(x=>x.eventKey===k);if(!e)return;
  +'<div class="sec"><button class="btn" onclick="toggleFav(\''+esc(e.eventKey)+'\');openDetail(\''+esc(e.eventKey)+'\')">'+(favs[e.eventKey]?'🧡 已加入想去':'🤍 加入想去')+'</button> '
  +(e.ticketUrl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(e.ticketUrl)+'">購票／報名</a>':'')
  +(e.sourceUrl?'<a class="btn green" target="_blank" rel="noopener" href="'+esc(e.sourceUrl)+'">官方頁面</a>':'')
- +'<p class="meta">來源：'+esc(e.sourceName||'')+'</p></div></div>';
+ +(organizer(e)?'<p class="meta">主辦單位：'+esc(organizer(e))+'</p>':'')+'<p class="meta">來源：'+esc(e.sourceName||'')+'</p></div></div>';
  $('detail').classList.add('open');$('detail').scrollTop=0;history.pushState({d:1},'');}
 function closeDetail(){$('detail').classList.remove('open')}
 window.onpopstate=()=>{if($('detail').classList.contains('open'))closeDetail();};
